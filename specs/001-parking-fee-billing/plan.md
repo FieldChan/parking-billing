@@ -39,7 +39,7 @@
 | I | 金额精度铁律 | 金额一律以整数分存储/传输(`int`);仅在需要按比例折算的中间步骤使用 `decimal.Decimal`,计算全程不出现 `float`;取整方向已在 spec FR-023 中显式声明为"四舍五入到分" | PASS |
 | II | 时间边界显式化 | 所有区间在 data-model.md 中显式标注左闭右开/左闭右闭;跨自然日判定固定使用 `Asia/Shanghai`(不依赖系统时区);阈值 -1/0/+1 测试用例已在 spec.md 验收场景中列出,tasks 阶段将逐条转为单元测试 | PASS |
 | III | 规则外置与纯函数核心 | `src/billing/core.py` 只接受"停留区间 + 生效配置"作为参数、返回费用与明细,不读取时间、不做 IO;费率等参数来自 `src/config` 加载的配置对象,不硬编码;core/config/cli 三个模块物理分离 | PASS |
-| IV | 测试驱动的规则覆盖(NON-NEGOTIABLE) | 每条 FR-002~FR-023 对应的规则都会在 tasks.md 中拆出至少一个单元测试任务;测试文件按章程要求以注释标注规则编号 | PASS(执行细节留待 tasks 阶段) |
+| IV | 测试驱动的规则覆盖(NON-NEGOTIABLE) | 每条 FR-002~FR-024 对应的规则都在 tasks.md 中拆出至少一个单元测试任务;测试文件按章程要求以注释标注规则编号 | PASS |
 | V | 依赖最小化 | 全部依赖为 Python 标准库,plan 阶段未引入任何第三方包;计费核心模块(`src/billing/`)不 import 任何非标准库模块 | PASS |
 | VI | 结构化错误处理 | contracts/cli-contract.md 定义了统一的错误码枚举(如 `INVALID_TIME_RANGE`、`DUPLICATE_ENTRY_IN_PROGRESS`、`UNKNOWN_SESSION`),所有非法输入路径返回结构化错误对象而非裸异常或静默 0 | PASS |
 
@@ -51,6 +51,14 @@
 `config/loader.py`,`billing/core.py` 仍只接收单一已解析配置,未破坏原则 III 的纯函数边界;
 (b) 跨自然日/月卡边界的区段拆分被设计为 `billing` 模块内部另一个独立纯函数(不读数据库、不读当前
 时间),同样满足原则 III、V。无新增违规,Complexity Tracking 保持为空。
+
+**Post-`/speckit.analyze` 复核**(2026-08-03):analyze 报告的 5 项问题已全部处理,原则 IV 此前"执行细节
+留待 tasks 阶段"的延期已结清——(G1)章程原则 VI 点名的"未知费率配置"现有 spec 侧的权威条款 FR-024 与
+US1 验收场景 16,并由 T007 实现、T014/T015 断言;(G2)FR-023 的取整语义收紧为"逐明细行取整、总费用为
+取整后各行之和",并由 US1 验收场景 14-15 与 T011/T018 覆盖,原则 I 的取整分支不再是不可达路径;
+(D1)FR-011 收窄为纯粹的"参数可配置、不硬编码",配置变更的不追溯保证统一归口 FR-019;(U1)T033/T034
+补入 data-model.md 跨模块职责边界的内联约束,T038 增加 import 与时间读取的静态审计;(G3)T031 显式
+断言 `MONTHLY_PASS_FREE` 档位。
 
 ## Project Structure
 
