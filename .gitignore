@@ -9,6 +9,12 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+*.egg-info/
+dist/
+build/
+
+# 停车计费系统本地 SQLite 数据库(src/cli/main.py 默认输出到仓库根目录)
+*.db
 
 # Node
 node_modules/

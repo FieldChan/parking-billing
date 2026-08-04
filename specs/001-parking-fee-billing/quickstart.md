@@ -50,8 +50,9 @@ python -m src.cli.main enter --plate 沪D00001 --time 2026-08-03T09:00:00+08:00
 python -m src.cli.main exit  --plate 沪D00001 --time 2026-08-03T10:30:00+08:00
 ```
 
-**期望**:`total_fee_cents = 1500`(到期前 40 分钟免费;到期后 50 分钟以到期时刻为新起点重新计费,
-超过首小时进入半小时加收档);`segments` 中出现 `segment_reason = "MONTHLY_PASS_EXPIRY_SPLIT"`。
+**期望**:`total_fee_cents = 1000`(到期前 40 分钟免费;到期后 50 分钟以到期时刻为新起点重新计费,
+超过免费时长但未超过首小时阈值,按首小时 10 元收费,不加收半小时档);`segments` 中出现
+`segment_reason = "MONTHLY_PASS_EXPIRY_SPLIT"`。
 
 ## 场景 5:非法输入被拒绝(对应 spec.md Edge Cases、FR-009、FR-012、FR-020)
 

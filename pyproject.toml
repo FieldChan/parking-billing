@@ -1,0 +1,9 @@
+[project]
+name = "parking-billing"
+version = "0.1.0"
+description = "停车场计费系统 (Parking Fee Billing)"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["src*"]

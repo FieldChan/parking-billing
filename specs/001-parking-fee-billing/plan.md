@@ -41,7 +41,7 @@
 | III | 规则外置与纯函数核心 | `src/billing/core.py` 只接受"停留区间 + 生效配置"作为参数、返回费用与明细,不读取时间、不做 IO;费率等参数来自 `src/config` 加载的配置对象,不硬编码;core/config/cli 三个模块物理分离 | PASS |
 | IV | 测试驱动的规则覆盖(NON-NEGOTIABLE) | 每条 FR-002~FR-024 对应的规则都在 tasks.md 中拆出至少一个单元测试任务;测试文件按章程要求以注释标注规则编号 | PASS |
 | V | 依赖最小化 | 全部依赖为 Python 标准库,plan 阶段未引入任何第三方包;计费核心模块(`src/billing/`)不 import 任何非标准库模块 | PASS |
-| VI | 结构化错误处理 | contracts/cli-contract.md 定义了统一的错误码枚举(如 `INVALID_TIME_RANGE`、`DUPLICATE_ENTRY_IN_PROGRESS`、`UNKNOWN_SESSION`),所有非法输入路径返回结构化错误对象而非裸异常或静默 0 | PASS |
+| VI | 结构化错误处理 | contracts/cli-contract.md 定义了统一的错误码枚举(`INVALID_TIME_RANGE`、`DUPLICATE_ENTRY_IN_PROGRESS`、`NO_ACTIVE_SESSION`、`SESSION_NOT_FOUND`、`SESSION_IN_PROGRESS`、`UNKNOWN_BILLING_CONFIG`),所有非法输入路径返回结构化错误对象而非裸异常或静默 0;章程点名的"未知费率配置"由 FR-024 规定、`UNKNOWN_BILLING_CONFIG` 承载 | PASS |
 
 未发现需要豁免的违规项,无需填写 Complexity Tracking。
 

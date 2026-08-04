@@ -98,6 +98,10 @@ IN_PROGRESS --(收到该车牌的出场事件, exit_time > entry_time)--> COMPLE
 一条 `BillingRuleConfig` 记录。同一时刻的有效版本 MUST 唯一(写入新版本时必须将上一条当前版本的
 `effective_until` 设置为新版本的 `effective_from`,由 `storage/repository.py` 保证,而非计费核心)。
 
+**未命中版本**(FR-024):若不存在满足上述条件的记录(配置表为空、版本区间之间存在空洞、`entry_time`
+早于最早版本的 `effective_from`),`config/loader.py` MUST 抛出 `UNKNOWN_BILLING_CONFIG` 错误
+(contracts/cli-contract.md),MUST NOT 回退到最近的版本或内置默认值,调用方据此拒绝本次计费。
+
 ## 跨模块职责边界(呼应章程原则 III)
 
 - `billing/core.py` 的输入只有:一个已拆分好的停留区段列表(每段含起止时刻)+ 车辆在各区段的月卡

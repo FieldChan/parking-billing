@@ -21,7 +21,7 @@ spec.md 的三个用户故事。所有子命令的输出均为单行 JSON(便于
 | `NO_ACTIVE_SESSION` | 收到出场事件,但该车牌没有进行中的停车记录 | FR-020 |
 | `SESSION_NOT_FOUND` | 查询费用明细时,给定的 `session_id` 不存在 | — |
 | `SESSION_IN_PROGRESS` | 查询费用明细时,给定的 `session_id` 尚未出场(无最终费用) | FR-022 |
-| `UNKNOWN_BILLING_CONFIG` | 车辆入场时刻没有任何生效的计费规则配置版本 | 章程原则 VI(未知费率配置) |
+| `UNKNOWN_BILLING_CONFIG` | 车辆入场时刻不被任何计费规则配置版本的生效区间覆盖(配置缺失、版本区间存在空洞、入场时刻早于最早版本) | FR-024(呼应章程原则 VI) |
 
 ## `enter` — 车辆入场登记
 
